@@ -1704,7 +1704,7 @@ theorem claudeStep_isDirectedHamiltonianCycle
       exact ⟨↑n, by rw [zpow_natCast, claudeStepPerm_pow_apply, hn]⟩
   · -- Full support: every vertex is moved
     ext v
-    simp only [Equiv.Perm.mem_support, Finset.mem_univ, iff_true]
+    rw [Equiv.Perm.support, Equiv.Perm.mem_supportFinset_iff]; simp only [Finset.mem_univ, iff_true]
     simp only [claudeStepPerm, Equiv.ofBijective_apply, ne_eq]
     exact claudeStep_ne_self hm' c v
 
