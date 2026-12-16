@@ -41,12 +41,14 @@ stated in `Challenge.lean`, using only the permitted axioms (`propext`, `Quot.so
 
 ### Installing dependencies
 
-Comparator and lean4export should be checked out at the tag matching your Lean version
-(this project uses v4.28.0):
+Comparator and lean4export should be checked out at the tag matching the Lean version in
+[`lean-toolchain`](lean-toolchain). (As of 2026-12-16 comparator is tagged only up to v4.35.0,
+so Comparator verification of the current v4.37.0 build waits for a matching tag.)
 
 ```bash
-git clone --branch v4.28.0 --depth 1 https://github.com/leanprover/comparator /tmp/comparator
-git clone --branch v4.28.0 --depth 1 https://github.com/leanprover/lean4export /tmp/lean4export
+V=$(cut -d: -f2 lean-toolchain)
+git clone --branch "$V" --depth 1 https://github.com/leanprover/comparator /tmp/comparator
+git clone --branch "$V" --depth 1 https://github.com/leanprover/lean4export /tmp/lean4export
 cd /tmp/comparator && lake build
 cd /tmp/lean4export && lake build
 ```
@@ -89,3 +91,9 @@ Your solution is okay!
 | `Solution.lean` | Wraps the proof to match Challenge's statement | No -- verified by Comparator |
 | `KnuthClaudeLean/Basic.lean` | The actual proof | No -- verified by Comparator |
 | `comparator.json` | Comparator configuration | Yes -- lists theorem name and permitted axioms |
+
+## Lean toolchain
+
+This repository tracks stable Lean releases only (no release candidates); the current
+version is in [`lean-toolchain`](lean-toolchain). It is kept current by an AI agent, see
+[kim-em/toolchain-bumps](https://github.com/kim-em/toolchain-bumps).
