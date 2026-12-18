@@ -42,8 +42,8 @@ stated in `Challenge.lean`, using only the permitted axioms (`propext`, `Quot.so
 ### Installing dependencies
 
 Comparator and lean4export should be checked out at the tag matching the Lean version in
-[`lean-toolchain`](lean-toolchain). (As of 2026-12-16 comparator is tagged only up to v4.35.0,
-so Comparator verification of the current v4.37.0 build waits for a matching tag.)
+[`lean-toolchain`](lean-toolchain). (As of 2026-12-18 comparator is tagged only up to v4.35.0,
+so Comparator verification of the current v4.37.1 build waits for a matching tag.)
 
 ```bash
 V=$(cut -d: -f2 lean-toolchain)
